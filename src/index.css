@@ -1,0 +1,27 @@
+@import "tailwindcss";
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-image: url('./assets/bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+
+:root {
+    --cream: #FFF8F0;
+    --tomato: #D9482B;
+    --olive: #6B8E4E;
+    --charcoal: #2E2A27;
+    --saffron: #E8A838;
+}

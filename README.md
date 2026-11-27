@@ -1,187 +1,135 @@
-# React + Vite
+# Digital Recipe Collection
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React web app for saving, organizing and rediscovering your favorite recipes. Add your own dishes, search through your collection, view full recipe details, and edit or delete them anytime.
 
-Currently, two official plugins are available:
+**Repository:** [github.com/Maheshgopi23/Digital-Recipe-Collection](https://github.com/Maheshgopi23/Digital-Recipe-Collection)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Home page** with a hero section and a stacked recipe image showcase
+- **Recipe collection** displayed as responsive cards
+- **Search** recipes by name (case-insensitive, live filtering)
+- **Add recipe** form with validation:
+  - Recipe name, image URL, ingredients and instructions
+  - Category dropdown built from existing categories, with an "Others" option to create a new one
+- **Recipe details page** showing the image, category, ingredients (bulleted list) and instructions (numbered steps)
+- **Edit recipe** with the form pre-filled with the saved values
+- **Delete recipe** with automatic redirect back to the collection
+- **Global state** shared across pages using React Context
+- **Warm, food-inspired theme** with a responsive layout and sticky header
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- [React](https://react.dev/)
+- [React Router](https://reactrouter.com/) (`react-router-dom`)
+- [Tailwind CSS](https://tailwindcss.com/) (utility classes)
+- Plain CSS with CSS variables for the theme
+- React Context API and hooks (`useState`, `useContext`, `useParams`, `useNavigate`)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Color Theme
 
+| Purpose | Color | Hex |
+|---|---|---|
+| Background / cream | Cream | `#FFF8F0` |
+| Primary accent | Tomato | `#D9482B` |
+| Secondary accent | Olive | `#6B8E4E` |
+| Text | Charcoal | `#2E2A27` |
+| Highlight | Saffron | `#E8A838` |
+| Card background | Warm white | `#FFFDF8` |
 
+## Routes
 
+| Path | Page |
+|---|---|
+| `/` and `/home` | Home |
+| `/recipes-collection` | All recipes with search |
+| `/add-recipe` | Add a new recipe |
+| `/recipe/:id` | Single recipe details |
+| `/edit-recipe/:id` | Edit an existing recipe |
 
+## Project Structure
 
+```
+src/
+├── assets/                  # logo, background and recipe images
+├── context/
+│   └── RecipeContext.js     # React Context for recipes
+├── components/
+│   ├── Header/              # logo and navigation
+│   ├── Home/                # landing page
+│   ├── RecipeCollections/   # recipe list with search
+│   ├── Recipes/             # single recipe card
+│   ├── Recipe/              # recipe details page
+│   ├── AddRecipe/           # add recipe form
+│   └── EditRecipe/          # edit recipe form
+├── App.jsx                  # routes and recipe state
+├── index.css                # global styles and theme variables
+└── main.jsx
+```
 
+## Getting Started
 
+### Prerequisites
 
+- [Node.js](https://nodejs.org/) (v18 or later recommended)
+- npm
 
+### Installation
 
+```bash
+# clone the repository
+git clone https://github.com/Maheshgopi23/Digital-Recipe-Collection.git
 
+# move into the project folder
+cd Digital-Recipe-Collection
 
+# install dependencies
+npm install
 
+# start the development server
+npm run dev
+```
 
+Then open the local URL shown in the terminal (usually `http://localhost:5173`).
 
+### Build for production
 
+```bash
+npm run build
+```
 
+## How It Works
 
+- Recipes are stored in state inside `App.jsx` and shared through `RecipeContext`, along with the `addRecipe`, `updateRecipe` and `deleteRecipe` functions.
+- Each recipe has this shape:
 
-1. Create the Context (ProductContext.jsx)
-
-This file holds the central products state along with the functions to add and delete items. Creating a custom hook (useProducts) makes it easier to use in other components.
-jsx
-import React, { createContext, useState, useContext } from 'react';
-
-// 1. Create the Context
-const ProductContext = createContext();
-
-// 2. Create a Provider Component
-export const ProductProvider = ({ children }) => {
-  const [products, setProducts] = useState([
-    { id: 1, name: 'Laptop', price: 999 },
-    { id: 2, name: 'Headphones', price: 199 },
-  ]);
-
-  // Add a new product
-  const addProduct = (name, price) => {
-    const newProduct = {
-      id: Date.now(), // simple unique ID
-      name,
-      price: Number(price),
-    };
-    setProducts((prevProducts) => [...prevProducts, newProduct]);
-  };
-
-  // Delete a product by ID
-  const deleteProduct = (id) => {
-    setProducts((prevProducts) => prevProducts.filter((product) => product.id !== id));
-  };
-
-  return (
-    <ProductContext.Provider value={{ products, addProduct, deleteProduct }}>
-      {children}
-    </ProductContext.Provider>
-  );
-};
-
-// 3. Custom hook for easy access in components
-export const useProducts = () => useContext(ProductContext);
-Use code with caution.
-
-2. Component to Add a Product (AddProduct.jsx)
-
-This component only grabs addProduct from the context to append new items to the list.
-jsx
-import React, { useState } from 'react';
-import { useProducts } from './ProductContext';
-
-const AddProduct = () => {
-  const [name, setName] = useState('');
-  const [price, setPrice] = useState('');
-  const { addProduct } = useProducts();
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!name.trim() || !price) return;
-
-    addProduct(name, price);
-    setName('');
-    setPrice('');
-  };
-
-  return (
-    <form onSubmit={handleSubmit} style={{ marginBottom: '20px' }}>
-      <h3>Add New Product</h3>
-      <input
-        type="text"
-        placeholder="Product Name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        required
-      />
-      <input
-        type="number"
-        placeholder="Price"
-        value={price}
-        onChange={(e) => setPrice(e.target.value)}
-        required
-      />
-      <button type="submit">Add Product</button>
-    </form>
-  );
-};
-
-export default AddProduct;
-Use code with caution.
-
-3. Component to Display & Delete Products (ProductList.jsx)
-
-This component reads the products array to display them and calls deleteProduct when a button is clicked.
-jsx
-import React from 'react';
-import { useProducts } from './ProductContext';
-
-const ProductList = () => {
-  const { products, deleteProduct } = useProducts();
-
-  return (
-    <div>
-      <h3>Product List ({products.length})</h3>
-      {products.length === 0 ? (
-        <p>No products available.</p>
-      ) : (
-        <ul>
-          {products.map((product) => (
-            <li key={product.id} style={{ marginBottom: '8px' }}>
-              <strong>{product.name}</strong> - ${product.price}{' '}
-              <button onClick={() => deleteProduct(product.id)}>Delete</button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-};
-
-export default ProductList;
-Use code with caution.
-
-4. Wrap Your App (App.jsx)
-
-Wrap your components inside <ProductProvider> so they can all share the same state. Even if AddProduct and ProductList are nested deep inside different routes or layouts, they will stay in sync.
-jsx
-import React from 'react';
-import { ProductProvider } from './ProductContext';
-import AddProduct from './AddProduct';
-import ProductList from './ProductList';
-
-function App() {
-  return (
-    <ProductProvider>
-      <div style={{ padding: '20px' }}>
-        <h1>Store Inventory</h1>
-        <AddProduct />
-        <hr />
-        <ProductList />
-      </div>
-    </ProductProvider>
-  );
+```js
+{
+  id: 1,
+  recipeName: "Paneer Butter Masala",
+  category: "Veg",
+  imgUrl: "https://example.com/image.jpg",
+  ingredients: ["Paneer", "Tomato", "Butter"],
+  instructions: ["Heat butter", "Add tomato puree", "Add paneer"]
 }
+```
 
-export default App;
-Use code with caution.
+- In the forms, ingredients are entered separated by commas and instructions one step per line. They are split, trimmed and stored as arrays.
+- The details and edit pages read the recipe `id` from the URL with `useParams` and look the recipe up in context.
 
-How It Works
+## Known Limitations
 
-• Single Source of Truth: The state lives exclusively inside ProductProvider.
-• Automatic Updates: Calling addProduct or deleteProduct updates the state in the provider, which automatically re-renders ProductList (or any other component consuming useProducts()) with the fresh data.
-• Scalability: You can easily add more functions (like updateProduct or clearProducts) to the provider's value object and access them anywhere.
-If you'd like to expand this further, let me know if you need:
-Edit / Update functionality for existing productsAPI integration (fetching/saving products with Axios or fetch)Local Storage persistence so the list stays saved on page refresh
+- Recipes are kept in memory only, so they reset when the page is refreshed.
+
+## Future Improvements
+
+- Persist recipes with `localStorage` or a backend database
+- Filter recipes by category
+- Mark recipes as favorites and add ratings
+- Image upload instead of image URLs
+- Dark mode
+- User accounts
+
+## Author
+
+**Mahesh Gopi** – [@Maheshgopi23](https://github.com/Maheshgopi23)

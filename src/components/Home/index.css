@@ -1,0 +1,115 @@
+/* Layout: stacked on mobile, two columns on desktop */
+.home {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 30px;
+    min-height: calc(100vh - 120px);
+    padding: 30px 20px 50px;
+    overflow-x: hidden;
+}
+
+/* Text side */
+.left {
+    text-align: center;
+}
+
+.sub-heading {
+    font-size: 24px;
+    color: var(--charcoal);
+}
+
+.main-heading {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--tomato);
+    margin: 4px 0 14px;
+}
+
+.sub-content {
+    font-style: italic;
+    font-size: 18px;
+    color: var(--charcoal);
+}
+
+.explore-button {
+    margin-top: 22px;
+    padding: 14px 28px;
+    font-size: 20px;
+    font-weight: 600;
+    background-color: var(--tomato);
+    color: var(--cream);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(217, 72, 43, 0.35);
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.explore-button:hover {
+    background-color: #bf3a20;
+    transform: translateY(-2px);
+}
+
+/* Images side: sizes come from two variables */
+.right {
+    display: flex;
+    justify-content: center;
+}
+
+.images-container {
+    --img-w: 190px;
+    --img-h: 260px;
+    position: relative;
+    width: calc(var(--img-w) * 1.6);
+    height: calc(var(--img-h) + 30px);
+}
+
+.recipe-img {
+    position: absolute;
+    width: var(--img-w);
+    height: var(--img-h);
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid var(--saffron);
+    box-shadow: 0 8px 20px rgba(46, 42, 39, 0.25);
+    transition: transform 0.4s, z-index 0.3s;
+}
+
+.recipe-img:nth-child(1) { left: 0;                          top: 30px; z-index: 1; transform: rotate(-10deg); }
+.recipe-img:nth-child(2) { left: calc(var(--img-w) * 0.3);   top: 0;    z-index: 3; }
+.recipe-img:nth-child(3) { left: calc(var(--img-w) * 0.6);   top: 30px; z-index: 2; transform: rotate(10deg); }
+
+.recipe-img:hover {
+    z-index: 10;
+    transform: scale(1.05) rotate(0deg);
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+    .home {
+        grid-template-columns: 1fr 1.3fr;
+        padding: 40px 50px;
+        gap: 40px;
+        min-height: calc(100vh - 80px);
+    }
+
+    .left {
+        text-align: left;
+    }
+
+    .sub-heading { font-size: 30px; }
+    .main-heading { font-size: 58px; }
+    .sub-content { font-size: 22px; }
+
+    .explore-button {
+        padding: 18px 30px;
+        font-size: 22px;
+    }
+
+    .images-container {
+        --img-w: 300px;
+        --img-h: 400px;
+    }
+}
